@@ -1,0 +1,6 @@
+[submodule "extern/RED4ext.SDK-2.31"]
+	path = extern/RED4ext.SDK-2.31
+	url = https://github.com/WopsS/RED4ext.SDK.git
+[submodule "extern/RED4ext.SDK-2.50"]
+	path = extern/RED4ext.SDK-2.50
+	url = https://github.com/WopsS/RED4ext.SDK.git
