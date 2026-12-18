@@ -66,10 +66,16 @@ protected cb func OnUninitialize() -> Bool {
 }
 
 @wrapMethod(gameuiPhotoModeMenuController)
-protected cb func OnInitialize() -> Bool {
-  let result: Bool = wrappedMethod();
+protected cb func OnShow(reversedUI: Bool) -> Bool {
+  let result: Bool = wrappedMethod(reversedUI);
   CRP_SetFlag("photo_mode", true);
   return result;
+}
+
+@wrapMethod(gameuiPhotoModeMenuController)
+protected cb func OnHide() -> Bool {
+  CRP_SetFlag("photo_mode", false);
+  return wrappedMethod();
 }
 
 @wrapMethod(gameuiPhotoModeMenuController)

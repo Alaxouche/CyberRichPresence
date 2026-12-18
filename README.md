@@ -8,7 +8,7 @@ texts, images, buttons, app name. Inspired by doodlum's Skyrim Discord Rich Pres
 - [RED4ext](https://github.com/WopsS/RED4ext)
 - [redscript](https://github.com/jac3km4/redscript)
 
-There are two builds, one for game version 2.31 and one for 2.5. Use the one that matches your game.
+There are three builds, for game versions 2.31, 2.5 and 2.51. Use the one that matches your game.
 
 ## Install
 

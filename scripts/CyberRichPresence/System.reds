@@ -45,6 +45,9 @@ public class CyberRichPresenceSystem extends ScriptableSystem {
       return;
     };
 
+    if !GameInstance.GetPhotoModeSystem(game).IsPhotoModeActive() {
+      CRP_SetFlag("photo_mode", false);
+    };
     CRP_Set("in_game", "1");
     this.CollectCharacter(game, player);
     this.CollectDistrict(game);

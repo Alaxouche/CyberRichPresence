@@ -29,6 +29,12 @@ std::filesystem::path ModuleDirectory()
     return std::filesystem::path(path).parent_path();
 }
 
+#if CRP_NATIVE_TYPE_PARAM
+using NativeExtra = const RED4ext::rtti::IType*;
+#else
+using NativeExtra = int64_t;
+#endif
+
 std::string ReadString(RED4ext::CStackFrame* aFrame)
 {
     RED4ext::CString value;
@@ -36,13 +42,13 @@ std::string ReadString(RED4ext::CStackFrame* aFrame)
     return value.c_str();
 }
 
-void CRP_Clear(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_Clear(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     aFrame->code++;
     Presence::Get().BeginSnapshot();
 }
 
-void CRP_Set(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_Set(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     const auto key = ReadString(aFrame);
     const auto value = ReadString(aFrame);
@@ -50,13 +56,13 @@ void CRP_Set(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t
     Presence::Get().SetVar(key, value);
 }
 
-void CRP_Commit(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_Commit(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     aFrame->code++;
     Presence::Get().CommitSnapshot();
 }
 
-void CRP_SetFlag(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_SetFlag(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     const auto key = ReadString(aFrame);
     bool value = false;
@@ -65,20 +71,20 @@ void CRP_SetFlag(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int
     Presence::Get().SetFlag(key, value);
 }
 
-void CRP_Message(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_Message(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     const auto text = ReadString(aFrame);
     aFrame->code++;
     Presence::Get().ShowMessage(text);
 }
 
-void CRP_Reload(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, int64_t)
+void CRP_Reload(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void*, NativeExtra)
 {
     aFrame->code++;
     Presence::Get().RequestReload();
 }
 
-void CRP_IsConnected(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void* aOut, int64_t)
+void CRP_IsConnected(RED4ext::IScriptable*, RED4ext::CStackFrame* aFrame, void* aOut, NativeExtra)
 {
     aFrame->code++;
     if (aOut)

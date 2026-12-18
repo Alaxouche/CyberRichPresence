@@ -1,5 +1,5 @@
 param(
-    [string[]]$Games = @("2.31", "2.50"),
+    [string[]]$Games = @("2.31", "2.50", "2.51"),
     [string]$CMake = "cmake",
     [string]$VsInstance = "",
     [string]$OutDir = "$PSScriptRoot\dist"
